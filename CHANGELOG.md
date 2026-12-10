@@ -1,5 +1,19 @@
 # Changelog
 
+## [22.0.0](https://github.com/rero/rero-mef-ui/compare/v21.1.0...v22.0.0) (2026-12-10)
+
+### ⚠ BREAKING CHANGES
+
+* **angular:** upgrade to angular 22
+
+### Features
+
+* **error:** show an error page if the API is down ([9c4ea5a](https://github.com/rero/rero-mef-ui/commit/9c4ea5a3851e8f0590903cafffb9bbc1de5a5c78))
+
+### Miscellaneous Chores
+
+* **angular:** upgrade to angular 22 ([3b9c804](https://github.com/rero/rero-mef-ui/commit/3b9c8048b30fda2aca0cf86ef4018e6d2fe7fa09))
+
 ## [21.1.0](https://github.com/rero/rero-mef-ui/compare/v21.0.1...v21.1.0) (2026-11-03)
 
 ### Features
