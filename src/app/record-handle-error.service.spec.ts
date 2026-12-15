@@ -3,7 +3,7 @@
 
 import { HttpErrorResponse } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService } from '@ngx-translate/core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 import { firstValueFrom } from 'rxjs';
 
 import { AppRecordHandleErrorService } from './record-handle-error.service';
@@ -12,7 +12,7 @@ describe('AppRecordHandleErrorService', () => {
   let service: AppRecordHandleErrorService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideTranslateService()] });
+    TestBed.configureTestingModule({ providers: [provideCoreTranslateTesting()] });
     service = TestBed.inject(AppRecordHandleErrorService);
   });
 

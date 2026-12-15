@@ -5,13 +5,11 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideClientHydration, withEventReplay, withNoHttpTransferCache } from '@angular/platform-browser';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
-import { provideTranslateLoader, provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { definePreset } from '@openng/optimus-ui-themes';
 import { provideOptimus } from '@openng/optimus-ui/config';
 import {
   CoreConfigService,
-  CoreTranslateLoader,
-  NgCoreTranslateService,
   optimusUIConfig,
   provideCore,
   RecordHandleErrorService,
@@ -62,9 +60,8 @@ export const appConfig: ApplicationConfig = {
     provideCore(withPageTitle()),
     { provide: CoreConfigService, useExisting: AppConfigService },
     { provide: RecordHandleErrorService, useExisting: AppRecordHandleErrorService },
-    provideTranslateService({ loader: provideTranslateLoader(CoreTranslateLoader) }),
-    { provide: TranslateService, useExisting: NgCoreTranslateService },
-    provideAppInitializer(() => inject(NgCoreTranslateService).use(inject(CoreConfigService).defaultLanguage)),
+    // Wait for the translations before the first rendering, on the server too.
+    provideAppInitializer(() => inject(TranslocoService).load(inject(CoreConfigService).defaultLanguage)),
     // Fetch backend (default): required by `noCacheInterceptor` (`cache` option of the requests)
     provideHttpClient(
       withInterceptors([
