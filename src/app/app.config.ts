@@ -15,6 +15,7 @@ import {
   optimusUIConfig,
   provideCore,
   RecordHandleErrorService,
+  withPageTitle,
 } from '@rero/ng-core';
 
 import { AppConfigService } from './app-config.service';
@@ -58,7 +59,7 @@ const optimusUIDarkModeConfig = {
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideCore(),
+    provideCore(withPageTitle()),
     { provide: CoreConfigService, useExisting: AppConfigService },
     { provide: RecordHandleErrorService, useExisting: AppRecordHandleErrorService },
     provideTranslateService({ loader: provideTranslateLoader(CoreTranslateLoader) }),
