@@ -5,14 +5,14 @@
 # Build from the project root: docker build -f docker/Dockerfile -t mef-ui .
 
 # --- Build: dependencies and production build ---
-FROM node:24-slim AS build
+FROM node:26-slim AS build
 
 WORKDIR /app
-# pnpm version from the `packageManager` field of package.json
-RUN corepack enable
 
 # Dependencies first, cached while the lockfile and the pnpm settings don't change
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+# pnpm version from the `packageManager` field of package.json
+RUN npm install --global "$(node -p 'require("./package.json").packageManager')"
 RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
     pnpm install --frozen-lockfile
 
@@ -20,7 +20,7 @@ COPY . .
 RUN pnpm build
 
 # --- Runtime: the server bundle contains its dependencies, only `dist` is needed ---
-FROM node:24-alpine
+FROM node:26-alpine
 
 # tini as PID 1: forwards the stop signals to Node.js, so that the container stops at once
 RUN apk add --no-cache tini
