@@ -15,6 +15,13 @@
   },
   "private": true,
   "packageManager": "pnpm@12.23.0",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^26.0.0",
+      "onFail": "download"
+    }
+  },
   "dependencies": {
     "@angular/cdk": "^22.3.2",
     "@angular/common": "^22.3.2",
@@ -47,7 +54,7 @@
     "@semantic-release/git": "^11.0.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/express": "^5.0.6",
-    "@types/node": "^24.19.4",
+    "@types/node": "^26.6.12",
     "conventional-changelog-conventionalcommits": "^8.0.0",
     "jsdom": "^31.0.1",
     "postcss": "^8.5.34",
