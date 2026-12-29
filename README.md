@@ -33,7 +33,7 @@ The data comes from the REST API of the [rero-mef](https://github.com/rero/rero-
 
 ## Requirements
 
-- Node.js 24 or later
+- Node.js 26
 - pnpm 12 (the exact version is set in the `packageManager` field of `package.json`)
 
 ## Getting started
@@ -171,7 +171,7 @@ results and the detail views, then hydrated in the browser.
   then calls `https://mef.rero.ch`, blocked by CORS on the other hosts. The reverse proxies must replace these
   headers, not append to the values sent by the client.
 - **Deployment**: `pnpm build` generates the browser files (`dist/mef-ui/browser`) and the server
-  (`dist/mef-ui/server/server.mjs`), run with Node.js 24 (`PORT` environment variable, 4000 by default; `API_URL`,
+  (`dist/mef-ui/server/server.mjs`), run with Node.js 26 (`PORT` environment variable, 4000 by default; `API_URL`,
   see [Configuration](#configuration)).
 
 ## Docker
