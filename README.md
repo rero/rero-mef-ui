@@ -164,7 +164,8 @@ results and the detail views, then hydrated in the browser.
   of `angular.json` (`mef.rero.ch`, `mef.copy.rero.ch`), to prevent SSRF attacks. Add a host with the
   `NG_ALLOWED_HOSTS` environment variable (comma separated); `pnpm serve:ssr:local` allows `localhost`, to
   check the server rendering of the production build locally. The browser calls of this build go to
-  `https://mef.rero.ch` and are blocked by CORS (new search, facets...): use `pnpm start` to test the application.
+  `https://mef.rero.ch` and are blocked by CORS (new search, facets...): use `pnpm start` to test the application, or
+  [a local rero-mef](#production-build-with-a-local-rero-mef).
 - **Proxy headers** (`server.ts`): the server trusts the `X-Forwarded-For`, `X-Forwarded-Host` and
   `X-Forwarded-Proto` headers of the reverse proxies (`trustProxyHeaders`). With any other `X-Forwarded-*` header,
   Angular skips the server rendering and sends the empty page shell, without the runtime configuration: the browser
@@ -173,6 +174,25 @@ results and the detail views, then hydrated in the browser.
 - **Deployment**: `pnpm build` generates the browser files (`dist/mef-ui/browser`) and the server
   (`dist/mef-ui/server/server.mjs`), run with Node.js 26 (`PORT` environment variable, 4000 by default; `API_URL`,
   see [Configuration](#configuration)).
+
+### Production build with a local rero-mef
+
+To test the whole production build locally, new searches and facets included, start rero-mef without its user
+interface and with CORS enabled, as the browser calls the API from another origin (`http://localhost:4000`):
+
+```sh
+INVENIO_REST_ENABLE_CORS=True uv run poe server --no_ui   # in rero-mef
+```
+
+Then build the application and serve it with this API:
+
+```sh
+pnpm build
+API_URL=https://localhost:5070 NODE_EXTRA_CA_CERTS="$(mkcert -CAROOT)/rootCA.pem" pnpm serve:ssr:local
+```
+
+Open <http://localhost:4000/>. `NODE_EXTRA_CA_CERTS` makes Node.js accept the certificate of rero-mef, generated with
+[mkcert](https://github.com/FiloSottile/mkcert); run `mkcert -install` once for the browser to accept it too.
 
 ## Docker
 
