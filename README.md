@@ -48,8 +48,16 @@ Then open <http://localhost:4270/>.
 In development, the API calls (`/api/...`) go through the Angular dev server proxy (`proxy.conf.json`) to
 the test server **https://mef.copy.rero.ch**, so no local backend is needed (production:
 https://mef.rero.ch). The proxy is required because the MEF servers don't send CORS headers: the browser
-can't call them directly from `localhost`. To use a local rero-mef instance, change the `target` of
-`proxy.conf.json` to `https://localhost:5070` and set `secure` to `false` (self-signed certificate).
+can't call them directly from `localhost`.
+
+To develop with a local rero-mef instance, start both from rero-mef:
+
+```bash
+uv run poe server   # in rero-mef
+```
+
+Then open <https://localhost:5070/>: rero-mef starts this development server too, with a proxy to its own API. It
+expects both repositories side by side, or the path of this one in the `MEF_UI_PATH` environment variable.
 
 ## Scripts
 
@@ -176,6 +184,8 @@ results and the detail views, then hydrated in the browser.
   see [Configuration](#configuration)).
 
 ### Production build with a local rero-mef
+
+This checks the production build; for the daily development, see [Getting started](#getting-started).
 
 To test the whole production build locally, new searches and facets included, start rero-mef without its user
 interface and with CORS enabled, as the browser calls the API from another origin (`http://localhost:4000`):
